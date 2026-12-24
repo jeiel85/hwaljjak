@@ -231,8 +231,8 @@ private fun Play(blooming: Blooming, sound: Sound, soundOn: Boolean, setSound: (
             Tool(Icons.AutoMirrored.Outlined.Undo, "하나 되돌리기", season.ink) { if (blooming.undo()) { version++; save(blooming.log); sound.tok(.18f) } }
             Tool(Icons.Outlined.Lightbulb, "한 번 눌러 주기", season.ink) { blooming.hint()?.let { press(it) } }
         }
-        // On a wide screen the panel stays under the top bar, so the sound and album buttons can still be pressed; a window too low for both gives the panel all of its height.
-        AnimatedVisibility(finished, Modifier.align(if (wide) Alignment.CenterEnd else Alignment.BottomCenter).padding(top = if (wide && h / px >= 320) 60.dp else 0.dp).fillMaxWidth(side), enter = slideInVertically { it / 2 } + fadeIn()) {
+        // The panel stays under the top bar, so the sound and album buttons can still be pressed; a window too low for both gives the panel all of its height.
+        AnimatedVisibility(finished, Modifier.align(if (wide) Alignment.CenterEnd else Alignment.BottomCenter).padding(top = if (h / px >= 320) 60.dp else 0.dp).fillMaxWidth(side), enter = slideInVertically { it / 2 } + fadeIn()) {
             Column(Modifier.onSizeChanged { panel = it.height }.verticalScroll(rememberScrollState()).background(season.ground.copy(alpha = .92f)).padding(24.dp)) {
                 Text("꽃 ${flowers}송이가\n활짝 피었어요", color = season.ink, fontSize = 30.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold)
                 Text((if (blooming.count <= garden.fewest) "가장 적은 ${garden.fewest}번 만에 피웠어요. " else "${blooming.count}번 눌러 피웠어요. 가장 적게는 ${garden.fewest}번이에요. ") + WORDS[garden.number % WORDS.size], Modifier.padding(top = 8.dp, bottom = 20.dp), color = season.ink, fontSize = 16.sp)
