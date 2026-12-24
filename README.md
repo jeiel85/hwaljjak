@@ -44,3 +44,8 @@ python tools/play.py <debug.apk> <release.apk> out   # 에뮬레이터에서 손
 ```
 
 `tools/play.py`는 낭독기에게 알려 주는 꽃마다의 핌·오므림을 읽어, 누르면 뒤집힐 꽃과 가장 적게 누르는 길을 스스로 다시 구하고 그대로 눌러 봅니다.
+
+## 그림
+
+- 앱 아이콘은 `art/icon-1024.png`(Codex 이미지 생성으로 그린 원본)를 `res/drawable-nodpi/ic_art.webp`로 맞춰 넣은 것입니다. 벡터 `ic_fg.xml`은 테마 아이콘(단색)용으로 남겨 두었습니다.
+- 게임 안의 그림은 코드로 그립니다(`ui/Draw.kt`).

@@ -107,8 +107,6 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() { sound.release(); super.onDestroy() }
 }
 
-private val WORDS = listOf("피는 때는 꽃마다 달라요.", "하나가 피면 옆도 따라 피어요.", "오므린 꽃도 곧 필 꽃이에요.", "천천히 눌러도 뜰은 기다려 줘요.", "오늘도 뜰이 환해졌어요.")
-
 private class Mote(var at: Offset, val speed: Offset, var life: Float, val size: Float, val beat: Float)
 
 @Composable
@@ -235,7 +233,7 @@ private fun Play(blooming: Blooming, sound: Sound, soundOn: Boolean, setSound: (
         AnimatedVisibility(finished, Modifier.align(if (wide) Alignment.CenterEnd else Alignment.BottomCenter).padding(top = if (h / px >= 320) 60.dp else 0.dp).fillMaxWidth(side), enter = slideInVertically { it / 2 } + fadeIn()) {
             Column(Modifier.onSizeChanged { panel = it.height }.verticalScroll(rememberScrollState()).background(season.ground.copy(alpha = .92f)).padding(24.dp)) {
                 Text("꽃 ${flowers}송이가\n활짝 피었어요", color = season.ink, fontSize = 30.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold)
-                Text((if (blooming.count <= garden.fewest) "가장 적은 ${garden.fewest}번 만에 피웠어요. " else "${blooming.count}번 눌러 피웠어요. 가장 적게는 ${garden.fewest}번이에요. ") + WORDS[garden.number % WORDS.size], Modifier.padding(top = 8.dp, bottom = 20.dp), color = season.ink, fontSize = 16.sp)
+                Text((if (blooming.count <= garden.fewest) "가장 적은 ${garden.fewest}번 만에 피웠어요." else "${blooming.count}번 눌러 피웠어요. 가장 적게는 ${garden.fewest}번이에요."), Modifier.padding(top = 8.dp, bottom = 20.dp), color = season.ink, fontSize = 16.sp)
                 Button(next, Modifier.widthIn(max = 360.dp).fillMaxWidth().height(56.dp), shape = RoundedCornerShape(28.dp), colors = ButtonDefaults.buttonColors(season.ink, season.ground)) { Text("다음 뜰로", fontSize = 17.sp, fontWeight = FontWeight.Bold) }
             }
         }
